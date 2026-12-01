@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Process Update</title>
+<style>
+:root{--bg:#f2f7fd;--surface:#fff;--ink:#14233b;--muted:#566884;--line:#d6e2f3;--brand:#0068d8;--onbrand:#fff;--new:#d81018;--onnew:#fff;--newbg:#fdecee;--imp:#d81018;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1626;--surface:#16223a;--ink:#e8eef9;--muted:#9fb0cc;--line:#27385a;--brand:#5aa2ff;--onbrand:#0a1426;--new:#ff6b71;--onnew:#1a0507;--newbg:#3a1519;--imp:#ff6b71}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1626;--surface:#16223a;--ink:#e8eef9;--muted:#9fb0cc;--line:#27385a;--brand:#5aa2ff;--onbrand:#0a1426;--new:#ff6b71;--onnew:#1a0507;--newbg:#3a1519;--imp:#ff6b71}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.wrap{max-width:none;margin:0;padding:20px 20px 48px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 12px;padding-bottom:12px;border-bottom:3px solid var(--new)}
+.logo{flex:none;height:40px;width:auto;display:block;background:#fff;border-radius:6px;padding:4px 8px}
+h1{font-size:1.5rem;margin:0;color:var(--brand)}
+.services{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin:0 0 18px;font-weight:500;color:var(--brand)}
+.services i{font-style:normal;color:var(--new);font-size:.8rem}
+.banner{display:none;background:var(--newbg);border:1px solid var(--new);border-left-width:6px;border-radius:8px;padding:12px 14px;margin-bottom:16px;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.banner.show{display:flex}
+.banner b{font-size:1.05rem}
+button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--brand);background:var(--brand);color:var(--onbrand);padding:7px 14px}
+button.ghost{background:transparent;color:var(--brand)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--new);outline-offset:2px}
+.tools{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+input{flex:1;min-width:160px}
+.day{margin:22px 0 8px;font-weight:600;color:var(--muted);font-size:.9rem}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:13px 15px;margin-bottom:10px}
+.item.isnew{border-left:6px solid var(--new)}
+.item h3{margin:0 0 4px;font-size:1.05rem}
+summary{cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"\25B8";color:var(--brand);font-size:1.1rem}
+details[open]>summary::before{content:"\25BE"}
+.co{flex:1;font-weight:700;font-size:1.05rem;min-width:140px}
+summary .meta{margin:0}
+.detail{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.item p{margin:0;white-space:pre-line}
+.meta{font-size:.82rem;color:var(--muted);margin-bottom:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{border:1px solid var(--line);border-radius:99px;padding:0 9px}
+.tag.fatal{background:var(--new);border-color:var(--new);color:var(--onnew);font-weight:600}
+.item.isfatal{border-left:6px solid var(--new);background:var(--newbg)}
+.flag{color:var(--imp);font-weight:600}
+.pill{background:var(--new);color:var(--onnew);border-radius:99px;padding:0 9px;font-weight:600}
+.empty{color:var(--muted);padding:20px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>Process Update</h1>
+    <img class="logo" alt="MediBuddy" src="data:image/png;base64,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">
+  </div>
+  <div class="services"><span>Doctor Consultations</span><i aria-hidden="true">❖</i><span>Lab Tests</span><i aria-hidden="true">❖</i><span>Medicines</span><i aria-hidden="true">❖</i><span>Surgery Care</span></div>
+
+  <div id="banner" class="banner" role="status" aria-live="polite">
+    <b id="bannerText"></b>
+    <button id="markRead">Mark all as read</button>
+  </div>
+
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search updates" aria-label="Search updates">
+    <select id="cat" aria-label="Filter by category"><option value="">All categories</option></select>
+    <button id="notif" class="ghost">Enable alerts &amp; sound</button>
+  </div>
+
+  <div id="list"></div>
+</div>
+
+<script>
+// GOOGLE SHEET LINK: paste your "Publish to web" CSV link between the quotes.
+// If it is empty, the sample updates written below are shown.
+const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSaSzK7eWYf_0waFAO8FVB9KzE0jGzQPlVZXzSI47Xg6xYW4Xlhj7gaP_nNKkX44nVPo7fMku-DmFgR/pub?output=csv";
+
+/* ============================================================
+   OWNER: add each day's update at the TOP of this list.
+   Fields: id (unique, never reuse), date (YYYY-MM-DD), company (optional, shown on the tab),
+   category, title, body, important (true/false)
+   ============================================================ */
+const UPDATES = [
+  {id:5, date:"2026-11-26", category:"Daily Briefing", company:"Confluent India Private Limited", title:"⚠️ Confluent India expires on 30 Nov 2026: handle with care", body:"💰 MA Wallet: Rs. 35,000 total\n👨‍👩‍👧 Self, Spouse, Son, Daughter, Mother, Father, Mother-in-law, Father-in-law\n\n🧪 Lab Tests: all ailments, Rx mandatory, no limit\n💊 Medicines: Rx medicines cashless via wallet, up to Rs. 17,500\n👨‍⚕️ Offline Consultation: all specialities, no limit\n🩺 Retail Health Check: up to Rs. 17,500\n🦷 Dental: consultations and procedures, no limit\n👓 Vision: powered glasses, power sunglasses and powered coloured sunglasses (Specsmakers, Lenskart), no limit\n\n⭐ MediBuddy Gold: 12 months, corporate sponsored, auto-deactivates with the policy, no pre-activation, all relations eligible", important:true},
+  {id:3, date:"2026-11-26", category:"Fatal Errors", title:"Sample: New claim form version live", body:"Use the new claim form from today.\nOlder versions will not be accepted.", important:true},
+  {id:2, date:"2026-11-25", category:"Corporate Launch", title:"Sample: Wallet benefit reminder", body:"Rx is mandatory for lab tests under the wallet.", important:false},
+  {id:1, date:"2026-11-24", category:"Daily Briefing", title:"Sample: Weekly briefing at 4 PM", body:"Join the call link shared on email.", important:false}
+];
+UPDATES.forEach(u => u.order = u.id);
+
+const KEY = "advisorUpdates.seenIds";
+let seen = [];
+try { seen = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { seen = []; }
+let firstVisit = seen.length === 0;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = d => new Date(d + "T00:00:00").toLocaleDateString("en-IN", {weekday:"short", day:"numeric", month:"short", year:"numeric"});
+
+const sortUpdates = () => [...UPDATES].sort((a, b) => b.date.localeCompare(a.date) || (b.order || 0) - (a.order || 0));
+let sorted = sortUpdates();
+const isNew = u => !firstVisit && !seen.includes(u.id);
+// On a first visit nothing is flagged, so advisors are not flooded with old items.
+
+["Daily Briefing", "Corporate Launch", "Soft Skill", "Fatal Errors"].forEach(c => {
+  const o = document.createElement("option"); o.value = c; o.textContent = c; $("cat").appendChild(o);
+});
+
+function render() {
+  const q = $("q").value.toLowerCase(), c = $("cat").value;
+  const rows = sorted.filter(u => (!c || u.category === c) && (u.title + " " + u.body).toLowerCase().includes(q));
+  let html = "", day = "";
+  rows.forEach(u => {
+    if (u.date !== day) { day = u.date; html += `<div class="day">${fmt(day)}</div>`; }
+    html += `<details class="item ${isNew(u) ? "isnew" : ""} ${u.category === "Fatal Errors" ? "isfatal" : ""}">
+      <summary><span class="co">${esc(u.company || u.title)}</span>
+      <span class="meta">${isNew(u) ? '<span class="pill">New</span>' : ""}<span class="tag${u.category === "Fatal Errors" ? " fatal" : ""}">${esc(u.category)}</span>${u.important ? '<span class="flag">Important</span>' : ""}</span></summary>
+      <div class="detail">${u.company ? "<h3>" + esc(u.title) + "</h3>" : ""}<p>${esc(u.body)}</p></div></details>`;
+  });
+  $("list").innerHTML = html || '<div class="empty">No updates match your search.</div>';
+}
+
+function alertState() {
+  const n = sorted.filter(isNew).length;
+  $("banner").classList.toggle("show", n > 0);
+  $("bannerText").textContent = n === 1 ? "1 new update related to the process" : n + " new updates related to the process";
+  document.title = n ? "(" + n + ") New updates - Process Update" : "Process Update";
+  return n;
+}
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(sorted.map(u => u.id))); } catch (e) {}
+}
+
+$("markRead").onclick = () => { save(); seen = sorted.map(u => u.id); alertState(); render(); };
+$("q").oninput = render;
+$("cat").onchange = render;
+
+const AKEY = "advisorUpdates.alertsOn";
+let alertsOn = false;
+try { alertsOn = localStorage.getItem(AKEY) === "1"; } catch (e) {}
+let ctx = null, pendingRing = false, ringId = 0;
+
+function paintBtn() {
+  $("notif").textContent = alertsOn ? "Alerts & sound: On" : "Enable alerts & sound";
+  $("notif").className = alertsOn ? "" : "ghost";
+}
+
+// Ringtone made in the browser: three double-pings. No audio file needed.
+async function ring() {
+  const id = ++ringId;
+  try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+  pendingRing = true; // if Chrome blocks sound, it plays on the first click or key press
+  try { if (ctx.state !== "running") await ctx.resume(); } catch (e) {}
+  if (ctx.state !== "running" || id !== ringId) return;
+  pendingRing = false;
+  const t0 = ctx.currentTime;
+  for (let i = 0; i < 3; i++) {
+    [880, 1175].forEach((f, j) => {
+      const o = ctx.createOscillator(), g = ctx.createGain(), st = t0 + i * 0.9 + j * 0.25;
+      o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0, st);
+      g.gain.linearRampToValueAtTime(0.35, st + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, st + 0.7);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(st); o.stop(st + 0.75);
+    });
+  }
+}
+["pointerdown", "keydown"].forEach(ev => addEventListener(ev, () => { if (pendingRing) ring(); }, true));
+
+function announce(n) {
+  if (!alertsOn) return;
+  ring();
+  try {
+    if (Notification.permission === "granted") new Notification("Process Update", { body: n + " new update(s) related to the process" });
+  } catch (e) {}
+}
+
+$("notif").onclick = async () => {
+  alertsOn = !alertsOn;
+  try { localStorage.setItem(AKEY, alertsOn ? "1" : "0"); } catch (e) {}
+  paintBtn();
+  if (!alertsOn) return;
+  ring();
+  try { await Notification.requestPermission(); } catch (e) {}
+};
+
+// ---- Google Sheet connection ----
+function parseCSV(t) {
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(f); f = ""; rows.push(row); row = []; }
+    else f += c;
+  }
+  if (f !== "" || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+const CATS = ["Daily Briefing", "Corporate Launch", "Soft Skill", "Fatal Errors"];
+const hash = s => { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) | 0; return "r" + (h >>> 0).toString(36); };
+function normDate(v) {
+  v = v.trim();
+  let m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return m[1] + "-" + m[2].padStart(2, "0") + "-" + m[3].padStart(2, "0");
+  m = v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);
+  if (m) { let d = +m[1], mo = +m[2]; if (mo > 12) { [d, mo] = [mo, d]; } return m[3] + "-" + String(mo).padStart(2, "0") + "-" + String(d).padStart(2, "0"); }
+  return "";
+}
+function toUpdates(text) {
+  const rows = parseCSV(text).filter(r => r.some(x => x.trim()));
+  const head = rows.shift().map(h => h.trim().toLowerCase());
+  const get = (r, n) => (r[head.indexOf(n)] || "").trim();
+  const out = [];
+  rows.forEach((r, i) => {
+    const date = normDate(get(r, "date")), title = get(r, "title"), company = get(r, "company");
+    if (!date || (!title && !company)) return;
+    const cat = get(r, "category");
+    out.push({ id: hash(date + "|" + company + "|" + title), order: i, date, company, title,
+      category: CATS.find(c => c.toLowerCase() === cat.toLowerCase()) || cat,
+      body: get(r, "details"), important: /^(yes|y|true|1)$/i.test(get(r, "important")) });
+  });
+  return out;
+}
+async function fetchSheet() {
+  try {
+    const r = await fetch(SHEET_URL + (SHEET_URL.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) return null;
+    return toUpdates(await r.text());
+  } catch (e) { return null; }
+}
+function setData(d) { UPDATES.length = 0; UPDATES.push(...d); sorted = sortUpdates(); }
+
+async function refresh() {
+  const d = await fetchSheet();
+  if (!d || JSON.stringify(d) === JSON.stringify(UPDATES)) return;
+  const known = sorted.map(u => u.id);
+  const added = d.filter(u => !known.includes(u.id));
+  setData(d);
+  if (firstVisit && sorted.length) { save(); seen = sorted.map(u => u.id); firstVisit = false; alertState(); render(); return; }
+  alertState(); render();
+  if (added.length) announce(added.length);
+}
+
+async function init() {
+  let failed = false;
+  if (SHEET_URL) {
+    UPDATES.length = 0; sorted = [];
+    $("list").innerHTML = '<div class="empty">Loading updates...</div>';
+    const d = await fetchSheet();
+    if (d) setData(d); else { failed = true; $("list").innerHTML = '<div class="empty">Could not load updates. Please check your internet and refresh the page.</div>'; }
+  }
+  paintBtn();
+  const n = alertState();
+  if (!failed) render();
+  if (firstVisit && !failed) { save(); seen = sorted.map(u => u.id); firstVisit = false; }
+  if (n) announce(n);
+  if (SHEET_URL) setInterval(refresh, 60000);
+}
+init();
+</script>
+</body>
+</html>
